@@ -1,19 +1,274 @@
----
-import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Vidharbh Glass</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
+        <style>
+            body {
+                font-family: Arial;
+                background: #f2f2f2;
+                margin: 0;
+                text-align: center;
+            }
+            header {
+                background: #111;
+                color: white;
+                padding: 15px;
+            }
+            .container {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .product {
+                background: white;
+                width: 260px;
+                margin: 15px;
+                padding: 15px;
+                border-radius: 12px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+            input {
+                padding: 6px;
+                margin: 5px;
+                width: 80%;
+            }
+            button {
+                padding: 8px 12px;
+                margin-top: 5px;
+                border: none;
+                border-radius: 6px;
+                color: white;
+                cursor: pointer;
+            }
+            .add {
+                background: green;
+            }
+            .clear {
+                background: red;
+            }
+            .whatsapp {
+                background: #25d366;
+            }
 
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
----
+            .cart {
+                background: white;
+                margin: 20px;
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+            footer {
+                background: #111;
+                color: white;
+                padding: 15px;
+            }
+        </style>
+    </head>
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
-</Layout>
+    <body>
+        <header>
+            <h1>🪞 Vidharbh Glass</h1>
+            <p>Owner: Ravindra Ingle | 📞 7276764433</p>
+            <p>📍 Nanded Phata, Sinhgad Road, Pune - 411041</p>
+        </header>
+
+        <div class="container">
+            <div class="product">
+                <h3>LED Mirror</h3>
+                <p>Code: LM001</p>
+                <p>Starts from ₹5000</p>
+                <input type="number" id="q1" value="1" min="1" />
+                <button class="add" onclick="addToCart(5000,'q1','LED Mirror','LM001')">Add</button>
+            </div>
+
+            <div class="product">
+                <h3>Self Glass</h3>
+                <p>Code: SG002</p>
+                <p>₹1200</p>
+                <input type="number" id="q2" value="1" min="1" />
+                <button class="add" onclick="addToCart(1200,'q2','Self Glass','SG002')">Add</button>
+            </div>
+
+            <div class="product">
+                <h3>18 x 6 Inch Glass</h3>
+                <p>Code: G003</p>
+                <p>₹1000</p>
+                <input type="number" id="q3" value="1" min="1" />
+                <button class="add" onclick="addToCart(1000,'q3','18x6 Glass','G003')">Add</button>
+            </div>
+
+            <div class="product">
+                <h3>Glass Film</h3>
+                <p>Code: F004</p>
+                <p>₹70 per sq.ft</p>
+                <input type="number" id="filmL" placeholder="Length ft" />
+                <input type="number" id="filmW" placeholder="Width ft" />
+                <button class="add" onclick="calculateFilm()">Add Film</button>
+            </div>
+
+            <div class="product">
+                <h3>Glass Partition</h3>
+                <p>Code: P005</p>
+                <p>₹200 per sq.ft</p>
+                <input type="number" id="partL" placeholder="Length ft" />
+                <input type="number" id="partW" placeholder="Width ft" />
+                <button class="add" onclick="calculatePartition()">Add Partition</button>
+            </div>
+        </div>
+
+        <div class="cart">
+            <h2>🛒 Cart Summary</h2>
+
+            <ul id="itemList" style="text-align: left;"></ul>
+
+            <p>Items: <span id="count">0</span></p>
+            <p>Subtotal: ₹<span id="subtotal">0</span></p>
+            <p>GST (18%): ₹<span id="gst">0</span></p>
+            <h3>Grand Total: ₹<span id="grandtotal">0</span></h3>
+
+            <input type="text" id="customerName" placeholder="Enter Customer Name" />
+
+            <h3>Select Payment Method</h3>
+
+            <label>
+                <input type="radio" name="payment" value="Cash on Delivery" checked />
+                Cash on Delivery
+            </label>
+
+            <label>
+                <input type="radio" name="payment" value="Online Payment" />
+                Online Payment
+            </label>
+
+            <br />
+            <br />
+
+            <button class="whatsapp" onclick="sendWhatsApp()">Place Order via WhatsApp</button>
+            <button class="clear" onclick="clearCart()">Clear Cart</button>
+        </div>
+
+        <footer>
+            🪞 Vidharbh Glass <br />
+            Owner: Ravindra Ingle <br />
+            📞 7276764433 <br />
+            📍 Nanded Phata, Sinhgad Road, Pune - 411041 <br />
+            <br />
+            © 2026 All Rights Reserved
+        </footer>
+
+        <script is:inline>
+            let total = 0;
+            let count = 0;
+            let cartItems = [];
+
+            function updateCart() {
+                let gst = total * 0.18;
+                let grand = total + gst;
+
+                document.getElementById('count').innerText = count;
+                document.getElementById('subtotal').innerText = total.toFixed(2);
+                document.getElementById('gst').innerText = gst.toFixed(2);
+                document.getElementById('grandtotal').innerText = grand.toFixed(2);
+
+                let list = '';
+                cartItems.forEach((item) => (list += '<li>' + item + '</li>'));
+                document.getElementById('itemList').innerHTML = list;
+            }
+
+            function addToCart(price, qtyId, name, code) {
+                let qty = parseInt(document.getElementById(qtyId).value);
+                if (isNaN(qty) || qty <= 0) {
+                    alert('Enter valid qty');
+                    return;
+                }
+
+                let itemTotal = price * qty;
+                total += itemTotal;
+                count += qty;
+                cartItems.push(name + ' (' + code + ') x ' + qty + ' = ₹' + itemTotal);
+                updateCart();
+            }
+
+            function calculateFilm() {
+                let l = parseFloat(document.getElementById('filmL').value);
+                let w = parseFloat(document.getElementById('filmW').value);
+                if (isNaN(l) || isNaN(w)) {
+                    alert('Enter size');
+                    return;
+                }
+
+                let area = l * w;
+                let price = area * 70;
+                total += price;
+                count++;
+                cartItems.push('Glass Film (F004) ' + area + ' sq.ft = ₹' + price);
+                updateCart();
+            }
+
+            function calculatePartition() {
+                let l = parseFloat(document.getElementById('partL').value);
+                let w = parseFloat(document.getElementById('partW').value);
+                if (isNaN(l) || isNaN(w)) {
+                    alert('Enter size');
+                    return;
+                }
+
+                let area = l * w;
+                let price = area * 200;
+                total += price;
+                count++;
+                cartItems.push('Glass Partition (P005) ' + area + ' sq.ft = ₹' + price);
+                updateCart();
+            }
+
+            function getPaymentMethod() {
+                let methods = document.getElementsByName('payment');
+                for (let i = 0; i < methods.length; i++) {
+                    if (methods[i].checked) {
+                        return methods[i].value;
+                    }
+                }
+            }
+
+            function sendWhatsApp() {
+                if (total == 0) {
+                    alert('Cart empty');
+                    return;
+                }
+
+                let name = document.getElementById('customerName').value || 'Customer';
+                let gst = total * 0.18;
+                let grand = total + gst;
+                let payment = getPaymentMethod();
+                let itemsText = cartItems.join('%0A');
+
+                let msg =
+                    'Hello, I want to order from Vidharbh Glass.%0A' +
+                    'Name: ' +
+                    name +
+                    '%0A%0AItems:%0A' +
+                    itemsText +
+                    '%0A%0ASubtotal: ₹' +
+                    total +
+                    '%0AGST: ₹' +
+                    gst.toFixed(2) +
+                    '%0AGrand Total: ₹' +
+                    grand.toFixed(2) +
+                    '%0APayment Method: ' +
+                    payment;
+
+                window.open('https://wa.me/917276764433?text=' + msg);
+            }
+
+            function clearCart() {
+                total = 0;
+                count = 0;
+                cartItems = [];
+                updateCart();
+            }
+        </script>
+    </body>
+</html>
